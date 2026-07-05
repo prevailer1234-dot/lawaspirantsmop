@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html data-disable-zoom>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,minimum-scale=1,user-scalable=no" />
+  <title>JAMB Mock - Login</title>
+  <link rel="stylesheet" href="/styles.css">
+ </head>
+<body>
+  <main class="login-page">
+    <section class="login-panel">
+      <div class="login-header">
+        <div>
+          <p class="eyebrow">Law Aspirant Mock Examination</p>
+          <h1>Welcome to your exam portal</h1>
+          <p class="login-copy">Review the instructions below, then enter your registered name to begin. Make sure you are ready before you start.</p>
+        </div>
+      </div>
+
+      <div class="exam-instructions">
+        <h2>Important Instructions</h2>
+        <ol class="instruction-list">
+          <li>Each subject has its own timer; keep track of section time and question time.</li>
+          <li>You can shuffle questions and answer options within the active subject.</li>
+          <li>Answer all questions carefully before moving to the next one.</li>
+          <li>Your exam score is based only on correct answers.</li>
+          <li>Once a subject timer expires, that section will submit automatically.</li>
+          <li>You may pause one section and switch to another subject.</li>
+          <li>The final grade is out of 400 and calculated automatically.</li>
+          <li>Use the review page after submission to see corrections one at a time.</li>
+          <li>Maintain focus during the exam; leaving the window may terminate the session.</li>
+          <li>Contact the admin if your registered name is not on the roster.</li>
+        </ol>
+      </div>
+
+      <section class="login-box">
+        <h2>Student Access</h2>
+        <% if (error) { %>
+          <div class="error"><%= error %></div>
+        <% } %>
+        <form method="POST" action="/login" class="login-form">
+          <label>Enter your name</label>
+          <input name="name" placeholder="Your registered name" required />
+          <button type="submit" class="button btn-primary">Enter Exam</button>
+        </form>
+        <p class="admin-link">Admins: <a href="/admin/login">Login to Admin Dashboard</a></p>
+      </section>
+    </section>
+  </main>
+</body>
+</html>

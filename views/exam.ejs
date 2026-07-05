@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html data-disable-zoom>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,minimum-scale=1,user-scalable=no" />
+  <title>Law Aspirant Mock Examination</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="sticky exam-header-bar">
+    <div>
+      <strong>Law Aspirant Mock Examination</strong>
+      <div class="header-subtitle">Candidate: <%= (username || '').toUpperCase() %></div>
+    </div>
+    <div class="timer-panel">
+      <span>Global Time</span>
+      <strong id="global-timer" class="timer">20:00</strong>
+    </div>
+    <% var effectiveStatus = (typeof userStatus !== 'undefined' ? userStatus : 'Not Started'); %>
+    <% if (effectiveStatus === 'Completed') { %>
+      <div class="history-button-wrapper">
+        <a href="/history" class="button history-btn">History</a>
+      </div>
+    <% } %>
+  </header>
+
+  <main class="container exam-layout">
+    <section class="panel left-panel">
+      <div class="subject-tabs">
+        <button class="tab-btn active" data-subject="english">USE OF ENGLISH</button>
+        <button class="tab-btn" data-subject="literature">LITERATURE</button>
+        <button class="tab-btn" data-subject="government">GOVERNMENT</button>
+        <button class="tab-btn" data-subject="crs">CRS</button>
+      </div>
+      <div class="shuffle-action">
+        <button id="shuffle-btn" class="button btn-secondary" type="button">Shuffle Subject Questions</button>
+        <button id="shuffle-options-btn" class="button btn-secondary" type="button">Shuffle Options</button>
+      </div>
+
+      <div class="subject-content">
+        <% const subs = ['english','literature','government','crs']; %>
+        <% subs.forEach(function(subject){ %>
+          <article class="subject-panel <%= subject === 'english' ? 'active' : '' %>" data-subject="<%= subject %>">
+            <div class="question-card">
+              <div class="question-card-header">
+                <div>
+                  <div class="section-tag"><%= subject === 'english' ? 'Use of English' : subject === 'literature' ? 'Literature' : subject === 'government' ? 'Government' : 'CRS' %></div>
+                  <div class="question-title">Question <span class="current-question-number">1</span> of <span class="total-questions">0</span></div>
+                </div>
+                <div class="timer-blocks">
+                  <div class="timer-badge">
+                    <span>Section Time</span>
+                    <strong id="timer-<%= subject %>" class="subject-timer">05:00</strong>
+                  </div>
+                  <!-- Per-question timer removed; only section timer remains -->
+                </div>
+              </div>
+                <div class="question-card-body">
+                <% if (subject === 'english') { %>
+                  <% const englishQuestions = [
+                    {
+                      prompt: 'find the synonym of the word in quote, The politician\'s 'meretricious' arguments failed to convince the discerning electorate.',
+                      choices: ['meritorious','gaudy','specious','authentic'],
+                      name: 'q1'
+                    },
+                    {
+                      prompt: 'find the synonym of the word in quote,The professor\'s speech was remarkably 'extemporaneous', catching the department board completely off guard.',
+                      choices: ['impromptu','premeditated','offhand','prolix'],
+                      name: 'q2'
+                    },
+                    {
+                      prompt: 'When the principal accused her of stealing, Tolu decided to clear her skirts.',
+                      choices: ['buy a clean school uniform','admit her guilt immediately','prove that she was not involved','run away from the school premises'],
+                      name: 'q3'
+                    },
+                    {
+                      prompt: 'But for the timely intervention of the military personnel, the riot would have degenerated into a bloodbath. This means that:',
+                      choices: ['The military intervened late, so a bloodbath occurred.','The military\'s intervention prevented a bloodbath.','The military caused the riot to become a bloodbath.','The riot became a bloodbath despite the military\'s presence.'],
+                      name: 'q4'
+                    },
+                    {
+                      prompt: 'The secretary and copyist _______ expected to submit the annual reports by noon.',
+                      choices: ['are','is','were','have been'],
+                      name: 'q5'
+                    },
+                    {
+                      prompt: 'I am getting used to _______ up early for my morning revisions.',
+                      choices: ['wake','waking','woke','be waking'],
+                      name: 'q6'
+                    },
+                    {
+                      prompt: 'Between you and _______, I do not believe the coordinator will pass the candidate.',
+                      choices: ['I','me','myself','we'],
+                      name: 'q7'
+                    },
+                    {
+                      prompt: 'The school authority decided to _______ the matriculation ceremony due to the sudden strike action.',
+                      choices: ['call off','put off','call out','put out'],
+                      name: 'q8'
+                    },
+                    {
+                      prompt: 'The disciplinary committee recommended that the suspended student _______ before the panel immediately.',
+                      choices: ['appears','appeared','appear','should appear'],
+                      name: 'q9'
+                    },
+                    {
+                      prompt: 'If I _______ you, I would have read the instruction manual thoroughly before starting the engine.',
+                      choices: ['was','am','had been','were'],
+                      name: 'q10'
+                    },
+                    {
+                      prompt: 'Which of the options has the same vowel sound as the one represented in the word bury?',
+                      choices: ['fury','berry','purple','curate'],
+                      name: 'q11'
+                    },
+                    {
+                      prompt: 'Identify the option that contains the consonant sound represented in the word chasm.',
+                      choices: ['church','champagne','chaos','charter'],
+                      name: 'q12'
+                    },
+                    {
+                      prompt: 'Which of the following words rhymes with suite?',
+                      choices: ['suit','sweet','sweat','fruit'],
+                      name: 'q13'
+                    },
+                    {
+                      prompt: 'Choose the option that has the correct stress pattern for the word photograph.',
+                      choices: ['pho-to-GRAPH','pho-TO-graph','PHO-to-graph','All syllables are equally stressed'],
+                      name: 'q14'
+                    },
+                    {
+                      prompt: 'CHIDI scored a brilliant goal in the second half of the match.',
+                      choices: ['Did Chidi score a clumsy goal in the second half of the match?','Did Chidi score a brilliant goal in the first half of the match?','Who scored a brilliant goal in the second half of the match?','Did Chidi assist a brilliant goal in the second half of the match?'],
+                      name: 'q15'
+                    }
+                  ]; %>
+                  <form class="subject-form english-form" data-subject="english">
+                    <% englishQuestions.forEach(function(question, index){ %>
+                      <div class="mcq-question <%= index === 0 ? 'active' : '' %>" data-index="<%= index %>">
+                        <div class="question-progress">Question <%= index + 1 %> of <%= englishQuestions.length %></div>
+                        <p class="question-text"><%= question.prompt %></p>
+                        <div class="options">
+                          <% ['A', 'B', 'C', 'D'].forEach(function(letter, choiceIndex){ %>
+                            <label class="mcq-option">
+                              <input type="radio" name="<%= question.name %>" value="<%= letter %>" />
+                              <span><strong><%= letter %>.</strong> <%= question.choices[choiceIndex] %></span>
+                            </label>
+                          <% }); %>
+                        </div>
+                        <div class="question-actions">
+                          <% if (index > 0) { %>
+                            <button type="button" class="prev-btn">Previous</button>
+                          <% } %>
+                          <% if (index < englishQuestions.length - 1) { %>
+                            <button type="button" class="next-btn">Next</button>
+                          <% } %>
+                        </div>
+                      </div>
+                    <% }); %>
+                  </form>
+                <% } else { %>
+                  <% if (subject === 'literature') { %>
+                    <% const literatureQuestions = [
+                      { prompt: '“The city wept cold, iron tears as the factory chimneys choked the sky.” The dominant literary devices used in the line above are:', choices: ['Metaphor and Onomatopoeia','Personification and Pathetic Fallacy','Oxymoron and Synecdoche','Personification and Hyperbole'], name: 'q16' },
+                      { prompt: 'A speech delivered by a character alone on stage to reveal their innermost thoughts directly to the audience, without being heard by other characters, is a:', choices: ['Monologue','Soliloquy','Aside','Interior Monologue'], name: 'q17' },
+                      { prompt: 'A poem that mourns the death of a specific person or reflects solemnly on human mortality, traditionally ending in a consolation, is an:', choices: ['Elegy','Dirge','Epitaph','Ode'], name: 'q18' },
+                      { prompt: 'When a character steps out into a raging, destructive hurricane and remarks, "What a delightful afternoon for a picnic!", this is an example of:', choices: ['Situational Irony','Dramatic Irony','Verbal Irony','Sarcasm'], name: 'q19' },
+                      { prompt: 'A character whose primary function in a play is to contrast sharply with the protagonist, thereby highlighting the protagonist’s specific traits, virtues, or flaws, is known as a:', choices: ['Antagonist','Foil','Flat Character','Deuteragonist'], name: 'q20' },
+                      { prompt: 'The point in a narrative or dramatic work where the tension reaches its absolute peak, and the turning point becomes inevitable, is the:', choices: ['Denouement','Climax','Crisis','Exposition'], name: 'q21' },
+                      { prompt: 'A literary work that uses humor, irony, exaggeration, or ridicule to expose and criticize human vices, folly, or political corruption is a:', choices: ['Lampoon','Satire','Parody','Farce'], name: 'q22' },
+                      { prompt: 'A poetic line consisting of five successive feet, where each foot contains an unstressed syllable followed by a stressed syllable, is written in:', choices: ['Trochaic Pentameter','Anapestic Tetrameter','Iambic Pentameter','Dactylic Hexameter'], name: 'q23' },
+                      { prompt: '“The warrior fought with the ferocity of a lion.” The dominant figure of speech in the sentence above is a:', choices: ['Metaphor','Simile','Imagery','Hyperbole'], name: 'q24' },
+                      { prompt: 'A fourteen-line poem written in iambic pentameter, consisting of an octet followed by a sestet, with a distinct volta occurring at line nine, is a:', choices: ['Shakespearean Sonnet','Petrarchan Sonnet','Spenserean Sonnet','English Sonnet'], name: 'q25' },
+                      { prompt: 'The statement “The child is father of the man” is an example of a/an:', choices: ['Oxymoron','Paradox','Antithesis','Pun'], name: 'q26' },
+                      { prompt: 'In classical tragedy, the protagonist’s fatal error in judgment or internal character flaw that ultimately leads to their downfall is called:', choices: ['Catharsis','Hubris','Hamartia','Nemesis'], name: 'q27' }
+                    ]; %>
+                    <form class="subject-form literature-form" data-subject="literature">
+                      <% literatureQuestions.forEach(function(question, index){ %>
+                        <div class="mcq-question <%= index === 0 ? 'active' : '' %>" data-index="<%= index %>">
+                          <div class="question-progress">Question <%= index + 1 %> of <%= literatureQuestions.length %></div>
+                          <p class="question-text"><%= question.prompt %></p>
+                          <div class="options">
+                            <% ['A','B','C','D'].forEach(function(letter, choiceIndex){ %>
+                              <label class="mcq-option">
+                                <input type="radio" name="literature_<%= question.name %>" value="<%= letter %>" />
+                                <span><strong><%= letter %>.</strong> <%= question.choices[choiceIndex] %></span>
+                              </label>
+                            <% }); %>
+                          </div>
+                          <div class="question-actions">
+                            <% if (index > 0) { %>
+                              <button type="button" class="prev-btn">Previous</button>
+                            <% } %>
+                            <% if (index < literatureQuestions.length - 1) { %>
+                              <button type="button" class="next-btn">Next</button>
+                            <% } %>
+                          </div>
+                        </div>
+                      <% }); %>
+                    </form>
+                  <% } else if (subject === 'government') { %>
+                    <% const governmentQuestions = [
+                      { prompt: 'In a truly democratic setup, the ultimate location of supreme legal power and authority is found within the:', choices: ['Voter population','Written constitution','Legislative body','Judicial arm'], name: 'q28' },
+                      { prompt: 'What political structure features regional components that maintain their independent sovereignty while delegating restricted, highly specified duties to a weak central government?', choices: ['Federal state','Confederal alliance','Unitary framework','Monarchy with constitutional limits'], name: 'q29' },
+                      { prompt: 'Which characteristic fundamentally separates a Presidential administration from a Parliamentary arrangement?', choices: ['The executive head holds a seat within the parliament','The cabinet answers directly to the legislature for its policies','The leader acts exclusively as ceremonial Head of State','The chief executive is independent of the lawmakers regarding term length and electoral mandate'], name: 'q30' },
+                      { prompt: 'A doctrine that envisions a classless, stateless environment where private ownership is abolished, all property is communally held, and resources are allocated solely by individual requirement is known as:', choices: ['Socialist theory','Capitalist model','Communist ideology','Fascist governance'], name: 'q31' },
+                      { prompt: 'Which voting framework declares a winner based on who captures the highest number of votes relative to their rivals, even if that total falls short of an absolute majority?', choices: ['Absolute majority mechanism','Proportional representation setup','Plurality system','Run-off ballot procedure'], name: 'q32' },
+                      { prompt: 'The administrative doctrine ensuring that public bureaucrats are insulated from direct public condemnation or adulation, leaving political appointees to defend departmental choices, is called:', choices: ['Institutional equity','Political neutrality','Public anonymity','Structural permanence'], name: 'q33' },
+                      { prompt: 'Within the structural balances of the historical Oyo Empire, the traditional council known as the Oyomesi held the ultimate constitutional authority to curb a tyrannical Alaafin by:', choices: ['Submitting the king to penal confinement','Instigating a military coup via the army commander','Presenting symbolic objects demanding the ruler\'s ritual demise','Confiscating the assets of the empire\'s treasury'], name: 'q34' },
+                      { prompt: 'The chief factor behind the widespread failure of Lord Lugard’s indirect administration strategy across Southeastern Nigeria was the:', choices: ['Deeply rooted spread of Christian teachings','Segmented, non-centralized nature of traditional governance systems','Collective refusal by communities to pay direct assessments','Organized resistance mounted by literate local nationalists'], name: 'q35' },
+                      { prompt: 'Which historical Nigerian framework introduced voting rights for the first time, permitting urban centers like Lagos and Calabar to vote individuals into the lawmaking assembly?', choices: ['The 1922 Clifford Constitution','The 1946 Richards Constitution','The 1951 Macpherson Constitution','The 1954 Lyttelton Constitution'], name: 'q36' },
+                      { prompt: 'Nigeria broke all structural dependencies on the British monarchy and transformed into an autonomous, self-governing republic via the enactments of the:', choices: ['Independence Constitution of 1960','Republican Constitution of 1963','Presidential Constitution of 1979','Fourth Republic Constitution of 1999'], name: 'q37' },
+                      { prompt: 'The fundamental tenet underpinning the focus of Nigeria\'s international engagements and diplomatic strategies from independence onward is:', choices: ['Continental focus (Afrocentrism)','Non-aligned neutrality','Commercial and economic diplomacy','Strategic alignment with Western powers'], name: 'q38' },
+                      { prompt: 'Which specific organ within the structural framework of the United Nations possesses the unique mandate to issue directives that are legally mandatory for every member nation?', choices: ['The General Assembly','The Secretariat Bureau','The Security Council','The Economic and Social Council'], name: 'q39' }
+                    ]; %>
+                    <form class="subject-form government-form" data-subject="government">
+                      <% governmentQuestions.forEach(function(question, index){ %>
+                        <div class="mcq-question <%= index === 0 ? 'active' : '' %>" data-index="<%= index %>">
+                          <div class="question-progress">Question <%= index + 1 %> of <%= governmentQuestions.length %></div>
+                          <p class="question-text"><%= question.prompt %></p>
+                          <div class="options">
+                            <% ['A','B','C','D'].forEach(function(letter, choiceIndex){ %>
+                              <label class="mcq-option">
+                                <input type="radio" name="government_<%= question.name %>" value="<%= letter %>" />
+                                <span><strong><%= letter %>.</strong> <%= question.choices[choiceIndex] %></span>
+                              </label>
+                            <% }); %>
+                          </div>
+                          <div class="question-actions">
+                            <% if (index > 0) { %>
+                              <button type="button" class="prev-btn">Previous</button>
+                            <% } %>
+                            <% if (index < governmentQuestions.length - 1) { %>
+                              <button type="button" class="next-btn">Next</button>
+                            <% } %>
+                          </div>
+                        </div>
+                      <% }); %>
+                    </form>
+                  <% } else if (subject === 'crs') { %>
+                    <% const crsQuestions = [
+                      {
+                        prompt: 'Potiphar’s wife falsely accused Joseph of attempted rape because he refused her advances. According to Genesis, what did Joseph leave behind in her hands when he fled?',
+                        choices: ['His staff', 'His signet ring', 'His garment', 'His sandals'],
+                        name: 'crs_q40'
+                      },
+                      {
+                        prompt: 'When Moses fled from Egypt to Midian after killing an Egyptian, he sat down by a well. He ended up defending the daughters of a Midianite priest from aggressive shepherds. Who was this priest?',
+                        choices: ['Jethro', 'Reuel', 'Hobab', 'Balaam'],
+                        name: 'crs_q41'
+                      },
+                      {
+                        prompt: 'God rejected Saul from being king over Israel after his encounter with the Amalekites. What was Saul\'s primary defense to Samuel for sparing Agag and the best of the livestock?',
+                        choices: ['He wanted to forge a political treaty with King Agag.', 'The soldiers forced him to keep the spoil.', 'He kept them to offer as a sacrifice to the Lord at Gilgal.', 'He claimed he did not hear God’s command clearly.'],
+                        name: 'crs_q42'
+                      },
+                      {
+                        prompt: 'After David committed adultery with Bathsheba and orchestrated the death of Uriah the Hittite, God sent the prophet Nathan to confront him using a parable. What did the rich man in Nathan\'s parable steal from the poor man?',
+                        choices: ['A fertile piece of land', 'A precious gold coin', 'A little ewe lamb', 'A prize ox'],
+                        name: 'crs_q43'
+                      },
+                      {
+                        prompt: 'During the historic spiritual showdown on Mount Carmel, how many prophets of Baal did Elijah confront and ultimately execute at the Brook Kishon?',
+                        choices: ['400', '450', '850', '700'],
+                        name: 'crs_q44'
+                      },
+                      {
+                        prompt: 'The prophet Amos fiercely condemned the wealthy elite of Samaria for their systemic oppression of the poor. He metaphorically addressed the materialistic, wealthy women of Samaria as:',
+                        choices: ['Cows of Bashan', 'Vipers of the desert', 'Chaff in the wind', 'Wild vines of Jezreel'],
+                        name: 'crs_q45'
+                      },
+                      {
+                        prompt: 'When Satan tempted Jesus in the wilderness to throw Himself down from the pinnacle of the temple, which Old Testament book did Satan quote from to validate his temptation?',
+                        choices: ['Deuteronomy', 'Isaiah', 'Psalms', 'Genesis'],
+                        name: 'crs_q46'
+                      },
+                      {
+                        prompt: 'According to the Synoptic accounts, as Jesus hung on the cross, darkness covered the entire land from the:',
+                        choices: ['Third hour to the sixth hour', 'Sixth hour to the ninth hour', 'First hour to the third hour', 'Ninth hour to the twelfth hour'],
+                        name: 'crs_q47'
+                      },
+                      {
+                        prompt: 'On the day of Pentecost, when the mockers accused the disciples of being completely drunk on new wine, Peter stood up to defend them by stating that it was only the:',
+                        choices: ['Third hour of the day', 'Sixth hour of the day', 'Ninth hour of the day', 'First hour of the night'],
+                        name: 'crs_q48'
+                      },
+                      {
+                        prompt: 'During the intense deliberations at the Jerusalem Council regarding whether Gentile converts must be circumcised, who gave the final, decisive judgment that settled the doctrinal crisis?',
+                        choices: ['Simon Peter', 'Paul of Tarsus', 'James', 'Barnabas'],
+                        name: 'crs_q49'
+                      },
+                      {
+                        prompt: 'In his Epistle to the Romans, Paul strongly argues that justification is purely by faith apart from the works of the Law. Which Old Testament patriarch does he use as his primary historical proof?',
+                        choices: ['Moses', 'Abraham', 'David', 'Isaac'],
+                        name: 'crs_q50'
+                      }
+                    ]; %>
+                    <form class="subject-form crs-form" data-subject="crs">
+                      <% crsQuestions.forEach(function(question, index){ %>
+                        <div class="mcq-question <%= index === 0 ? 'active' : '' %>" data-index="<%= index %>">
+                          <div class="question-progress">Question <%= index + 1 %> of <%= crsQuestions.length %></div>
+                          <p class="question-text"><%= question.prompt %></p>
+                          <div class="options">
+                            <% ['A', 'B', 'C', 'D'].forEach(function(letter, choiceIndex){ %>
+                              <label class="mcq-option">
+                                <input type="radio" name="<%= question.name %>" value="<%= letter %>" />
+                                <span><strong><%= letter %>.</strong> <%= question.choices[choiceIndex] %></span>
+                              </label>
+                            <% }); %>
+                          </div>
+                          <div class="question-actions">
+                            <% if (index > 0) { %>
+                              <button type="button" class="prev-btn">Previous</button>
+                            <% } %>
+                            <% if (index < crsQuestions.length - 1) { %>
+                              <button type="button" class="next-btn">Next</button>
+                            <% } %>
+                          </div>
+                        </div>
+                      <% }); %>
+                    </form>
+                  <% } else { %>
+                    <form class="subject-form" data-subject="<%= subject %>">
+                      <label>Question 1</label>
+                      <input name="<%= subject %>_q1" placeholder="Answer question 1" autocomplete="off" />
+                      <label>Question 2</label>
+                      <input name="<%= subject %>_q2" placeholder="Answer question 2" autocomplete="off" />
+                    </form>
+                  <% } %>
+                <% } %>
+              </div>
+            </div>
+          </article>
+        <% }); %>
+      </div>
+    </section>
+
+    <aside class="panel right-panel">
+      <div class="review-box">
+        <div class="review-header">
+          <div>
+            <h3>Section progress</h3>
+            <p id="answer-count">0/<span id="answer-total">0</span> Answered</p>
+          </div>
+        </div>
+        <div id="question-palette" class="question-palette"></div>
+      </div>
+      <div class="status-card">
+        <h3>Exam Status</h3>
+        <div class="status-row"><span>Total Time</span><span id="status-global">20:00</span></div>
+        <div class="status-row"><span>Active Section</span><span id="status-subject">English</span></div>
+        <ul id="section-status" class="status-list"></ul>
+      </div>
+      <div class="exam-help">
+        <p>Progress updates automatically as you answer questions.</p>
+        <p>Submit anytime when you are done.</p>
+      </div>
+      <div class="submit-card">
+        <button type="button" id="submit-all-btn" class="submit-btn">Submit Exam</button>
+      </div>
+    </aside>
+  </main>
+
+  <div id="score-modal" class="score-modal" style="display:none;">
+    <div class="score-modal-content">
+      <h2>Exam Submitted</h2>
+      <p>Your total score is</p>
+      <p id="final-score" class="final-score"></p>
+      <p id="final-percent" class="final-percent"></p>
+      <button id="go-review-btn" class="submit-btn">View Review</button>
+    </div>
+  </div>
+
+  <script>
+    window.SESSION = {
+      global_start_time: <%= global_start_time || 'null' %>,
+      subjects: <%- JSON.stringify(subjects || {}) %>,
+      username: '<%= username %>',
+      activeSubject: '<%= (typeof active_subject !== "undefined" ? active_subject : "english") %>'
+    };
+  </script>
+  <script src="/exam.js"></script>
+</body>
+</html>

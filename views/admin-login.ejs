@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html data-disable-zoom>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,minimum-scale=1,user-scalable=no" />
+  <title>Admin Login</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <main class="admin-login-page">
+    <section class="auth-card">
+      <div class="auth-header">
+        <p class="eyebrow">Admin Access</p>
+        <h1>Law Aspirant Dashboard</h1>
+        <p class="auth-copy">Enter your admin key to manage the roster and exam progress.</p>
+      </div>
+
+      <% if (error) { %>
+        <div class="error auth-error"><%= error %></div>
+      <% } %>
+
+      <form method="POST" action="/admin/login" class="auth-form">
+        <label>Admin Key</label>
+        <input name="code" type="password" placeholder="Enter admin key" required />
+        <button type="submit" class="button btn-primary">Login</button>
+      </form>
+
+      <p class="auth-footer"><a href="/">Back to student login</a></p>
+    </section>
+  </main>
+</body>
+</html>

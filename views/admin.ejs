@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Admin Dashboard</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <main class="container admin-dashboard">
+    <section class="admin-panel card">
+      <div class="admin-header">
+        <div>
+          <p class="eyebrow">Admin Dashboard</p>
+          <h1>Roster Control Center</h1>
+          <p class="admin-copy">Manage student access, reset progress, and monitor leaderboard performance.</p>
+        </div>
+        <div class="admin-actions">
+          <a href="/admin/download" class="button btn-secondary">Download Roster</a>
+          <a href="/" class="button btn-secondary">Back to Login</a>
+        </div>
+      </div>
+
+      <form method="POST" action="/admin/add" class="admin-form input-group">
+        <input name="name" placeholder="Add roster name" aria-label="Roster name" />
+        <button type="submit" class="button btn-primary">Add Student</button>
+      </form>
+    </section>
+
+    <section class="admin-panel card admin-leaderboard">
+      <div class="section-title-row">
+        <h2>Leaderboard</h2>
+        <p class="section-note">Shows current user score, status, and reset controls.</p>
+      </div>
+      <div class="table-wrap">
+        <table class="admin-table">
+          <thead><tr><th>Rank</th><th>Name</th><th>Score</th><th>Status</th><th>Action</th></tr></thead>
+          <tbody>
+            <% let rank = 0; users.forEach(u => { %>
+              <% if (u.score != null) { rank++; } %>
+              <tr>
+                <td><%= u.score != null ? rank : '-' %></td>
+                <td><strong><%= (u.name || '').toUpperCase() %></strong></td>
+                <td><%= u.score === null ? 'No Score yet' : u.score %></td>
+                <td><%= u.status %></td>
+                <td>
+                  <div class="admin-row-actions">
+                    <form method="POST" action="/admin/reset/<%= u.id %>" class="inline-form">
+                      <button type="submit" class="button btn-secondary">Reset Progress</button>
+                    </form>
+                    <form method="POST" action="/admin/rename/<%= u.id %>" class="inline-form">
+                      <input name="name" value="<%= u.name %>" aria-label="Rename student" />
+                      <button type="submit" class="button btn-secondary">Rename</button>
+                    </form>
+                    <form method="POST" action="/admin/delete/<%= u.id %>" class="inline-form" onsubmit="return confirm('Delete this student from the roster?');">
+                      <button type="submit" class="button btn-danger">Delete</button>
+                    </form>
+                  </div>
+                </td>
+              </tr>
+            <% }) %>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

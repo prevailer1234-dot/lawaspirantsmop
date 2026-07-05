@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html data-disable-zoom>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,minimum-scale=1,user-scalable=no" />
+  <title>History</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <main class="container">
+    <div class="page-header">
+      <div>
+        <h1>Exam History</h1>
+        <p class="subtitle">Review your completed exam answers, corrections and explanations.</p>
+      </div>
+      <div class="grade-summary">
+        <div class="summary-chip"><span>Status</span><strong><%= user.status %></strong></div>
+        <div class="summary-chip"><span>Score</span><strong><%= user.score === null ? 'No Score yet' : user.score %></strong></div>
+        <div class="summary-chip"><span>Grade</span><strong><%= typeof grade !== 'undefined' ? grade : 'Not graded' %></strong></div>
+        <div class="summary-chip"><span>English</span><strong><%= (subjectResults && subjectResults.english) ? (subjectResults.english.correct + ' / ' + subjectResults.english.total) : '0 / 15' %></strong>
+          <small><%= subjectResults && subjectResults.english ? (subjectResults.english.percent + '% - ' + subjectResults.english.grade) : '' %></small>
+        </div>
+        <div class="summary-chip"><span>Literature</span><strong><%= (subjectResults && subjectResults.literature) ? (subjectResults.literature.correct + ' / ' + subjectResults.literature.total) : '0 / 12' %></strong>
+          <small><%= subjectResults && subjectResults.literature ? (subjectResults.literature.percent + '% - ' + subjectResults.literature.grade) : '' %></small>
+        </div>
+        <div class="summary-chip"><span>Government</span><strong><%= (subjectResults && subjectResults.government) ? (subjectResults.government.correct + ' / ' + subjectResults.government.total) : '0 / 12' %></strong>
+          <small><%= subjectResults && subjectResults.government ? (subjectResults.government.percent + '% - ' + subjectResults.government.grade) : '' %></small>
+        </div>
+        <div class="summary-chip"><span>CRS</span><strong><%= (subjectResults && subjectResults.crs) ? (subjectResults.crs.correct + ' / ' + subjectResults.crs.total) : '0 / 11' %></strong>
+          <small><%= subjectResults && subjectResults.crs ? (subjectResults.crs.percent + '% - ' + subjectResults.crs.grade) : '' %></small>
+        </div>
+      </div>
+    </div>
+
+    <% const englishQuestions = {
+      q1: 'The politician\'s meretricious arguments failed to convince the discerning electorate.',
+      q2: 'The professor\'s speech was remarkably extemporaneous, catching the department board completely off guard.',
+      q3: 'When the principal accused her of stealing, Tolu decided to clear her skirts.',
+      q4: 'But for the timely intervention of the military personnel, the riot would have degenerated into a bloodbath. This means that:',
+      q5: 'The secretary and copyist _______ expected to submit the annual reports by noon.',
+      q6: 'I am getting used to _______ up early for my morning revisions.',
+      q7: 'Between you and _______, I do not believe the coordinator will pass the candidate.',
+      q8: 'The school authority decided to _______ the matriculation ceremony due to the sudden strike action.',
+      q9: 'The disciplinary committee recommended that the suspended student _______ before the panel immediately.',
+      q10: 'If I _______ you, I would have read the instruction manual thoroughly before starting the engine.',
+      q11: 'Which of the options has the same vowel sound as the one represented in the word bury?',
+      q12: 'Identify the option that contains the consonant sound represented in the word chasm.',
+      q13: 'Which of the following words rhymes with suite?',
+      q14: 'Choose the option that has the correct stress pattern for the word photograph.',
+      q15: 'CHIDI scored a brilliant goal in the second half of the match.'
+    };
+    const correctAnswers = {
+      q1: 'C', q2: 'A', q3: 'C', q4: 'B', q5: 'B', q6: 'B', q7: 'B', q8: 'B', q9: 'C', q10: 'C', q11: 'B', q12: 'C', q13: 'B', q14: 'C', q15: 'C'
+    };
+    const explanations = {
+      q1: 'Specious is the best synonym because meretricious means superficially attractive but lacking real value.',
+      q2: 'Extemporaneous means done without preparation, so impromptu is the direct synonym.',
+      q3: 'To clear her skirts means to prove she was not involved and vindicate herself.',
+      q4: 'But for means "if not for," so the timely intervention prevented a bloodbath.',
+      q5: 'The secretary and copyist refers to one person holding both jobs, so the singular verb is is.',
+      q6: 'Getting used to requires a gerund, so waking is correct.',
+      q7: 'Between takes an object pronoun, so me is correct.',
+      q8: 'Put off means postpone the ceremony, while call off means cancel it entirely.',
+      q9: 'The subjunctive after recommended that requires the base form appear.',
+      q10: 'This third conditional uses had been for the past unreal condition.',
+      q11: 'Bury and berry share the same short /e/ vowel sound.',
+      q12: 'The ch in chasm is pronounced /k/, as in chaos.',
+      q13: 'Suite and sweet rhyme exactly with the /iː/ vowel sound.',
+      q14: 'Photograph has primary stress on the first syllable: PHO-to-graph.',
+      q15: 'The question focuses on CHIDI as new information, so the correct option is the one that asks "Who scored a brilliant goal in the second half of the match?".',
+    };
+    const literatureQuestions = {
+      q16: '“The city wept cold, iron tears as the factory chimneys choked the sky.” The dominant literary devices used in the line above are:',
+      q17: 'A speech delivered by a character alone on stage to reveal their innermost thoughts directly to the audience, without being heard by other characters, is a:',
+      q18: 'A poem that mourns the death of a specific person or reflects solemnly on human mortality, traditionally ending in a consolation, is an:',
+      q19: 'When a character steps out into a raging, destructive hurricane and remarks, "What a delightful afternoon for a picnic!", this is an example of:',
+      q20: 'A character whose primary function in a play is to contrast sharply with the protagonist, thereby highlighting the protagonist’s specific traits, virtues, or flaws, is known as a:',
+      q21: 'The point in a narrative or dramatic work where the tension reaches its absolute peak, and the turning point becomes inevitable, is the:',
+      q22: 'A literary work that uses humor, irony, exaggeration, or ridicule to expose and criticize human vices, folly, or political corruption is a:',
+      q23: 'A poetic line consisting of five successive feet, where each foot contains an unstressed syllable followed by a stressed syllable, is written in:',
+      q24: '“The warrior fought with the ferocity of a lion.” The dominant figure of speech in the sentence above is a:',
+      q25: 'A fourteen-line poem written in iambic pentameter, consisting of an octet followed by a sestet, with a distinct volta occurring at line nine, is a:',
+      q26: 'The statement “The child is father of the man” is an example of a/an:',
+      q27: 'In classical tragedy, the protagonist’s fatal error in judgment or internal character flaw that ultimately leads to their downfall is called:'
+    };
+    const literatureAnswers = {
+      q16: 'B', q17: 'B', q18: 'A', q19: 'C', q20: 'B', q21: 'B', q22: 'B', q23: 'C', q24: 'A', q25: 'B', q26: 'B', q27: 'C'
+    };
+    const literatureExplanations = {
+      q16: 'Giving the city human actions such as "wept" is personification. Describing the environment with sad, emotional imagery is pathetic fallacy.',
+      q17: 'A soliloquy is a speech by a character alone on stage expressing inner thoughts to the audience.',
+      q18: 'An elegy is a poem mourning a specific person’s death or reflecting solemnly on mortality, often with consolation.',
+      q19: 'Verbal irony happens when a character says the opposite of what they mean or what the situation actually is.',
+      q20: 'A foil is a character whose contrasting traits highlight the protagonist’s qualities and flaws.',
+      q21: 'The climax is the highest point of tension in a story where the turning point becomes inevitable.',
+      q22: 'Satire uses humor, irony, exaggeration, or ridicule to expose and criticize human vice or corruption.',
+      q23: 'Iambic pentameter has five feet, each of which is an unstressed syllable followed by a stressed syllable.',
+      q24: 'The sentence compares the warrior to a lion without using "like" or "as," which makes it a metaphor.',
+      q25: 'A Petrarchan sonnet is divided into an octave and sestet with a volta at line nine.',
+      q26: 'This statement is a paradox because it seems self-contradictory yet contains a deeper truth.',
+      q27: 'Hamartia is the tragic hero’s fatal error or flaw in judgment that leads to downfall.'
+    };
+    const governmentQuestions = {
+      q28: "In a truly democratic setup, the ultimate location of supreme legal power and authority is found within the:",
+      q29: "What political structure features regional components that maintain their independent sovereignty while delegating restricted, highly specified duties to a weak central government?",
+      q30: "Which characteristic fundamentally separates a Presidential administration from a Parliamentary arrangement?",
+      q31: "A doctrine that envisions a classless, stateless environment where private ownership is abolished, all property is communally held, and resources are allocated solely by individual requirement is known as:",
+      q32: "Which voting framework declares a winner based on who captures the highest number of votes relative to their rivals, even if that total falls short of an absolute majority?",
+      q33: "The administrative doctrine ensuring that public bureaucrats are insulated from direct public condemnation or adulation, leaving political appointees to defend departmental choices, is called:",
+      q34: "Within the structural balances of the historical Oyo Empire, the traditional council known as the Oyomesi held the ultimate constitutional authority to curb a tyrannical Alaafin by:",
+      q35: "The chief factor behind the widespread failure of Lord Lugard’s indirect administration strategy across Southeastern Nigeria was the:",
+      q36: "Which historical Nigerian framework introduced voting rights for the first time, permitting urban centers like Lagos and Calabar to vote individuals into the lawmaking assembly?",
+      q37: "Nigeria broke all structural dependencies on the British monarchy and transformed into an autonomous, self-governing republic via the enactments of the:",
+      q38: "The fundamental tenet underpinning the focus of Nigeria's international engagements and diplomatic strategies from independence onward is:",
+      q39: "Which specific organ within the structural framework of the United Nations possesses the unique mandate to issue directives that are legally mandatory for every member nation?"
+    };
+    const governmentAnswers = {
+      q28: 'A', q29: 'B', q30: 'D', q31: 'C', q32: 'C', q33: 'C', q34: 'C', q35: 'B', q36: 'A', q37: 'B', q38: 'A', q39: 'C'
+    };
+    const governmentExplanations = {
+      q28: 'In a democracy, sovereignty belongs to the people because supreme authority ultimately rests in the electorate.',
+      q29: 'A confederation is a union of sovereign regional units that keep their independence and delegate only limited powers to the center.',
+      q30: 'A presidential system separates the executive from the legislature by giving the president an independent mandate and fixed term.',
+      q31: 'Communism is the ideology of a classless, stateless society where property is collectively owned and resources are distributed by need.',
+      q32: 'A plurality system awards victory to the candidate with the highest number of votes, even if that is less than a majority.',
+      q33: 'The principle of anonymity protects civil servants from public praise or blame, while ministers or commissioners defend policies publicly.',
+      q34: 'The Oyomesi could check the Alaafin by presenting symbolic objects that signaled that the gods and the people had rejected him.',
+      q35: 'Indirect rule failed in the Southeast because the region lacked centralized traditional authorities that the British could work with.',
+      q36: 'The Clifford Constitution of 1922 introduced elective representation for the first time in Nigeria.',
+      q37: 'The 1963 Republican Constitution ended Nigeria\'s constitutional link with the British monarchy and created a republic.',
+      q38: 'Nigeria\'s foreign policy has long been guided by Afrocentrism, placing Africa at the center of its diplomatic priorities.',
+      q39: 'The UN Security Council is the only UN organ whose resolutions are legally binding on all member states.'
+    };
+    const crsQuestions = {
+      crs_q40: "Potiphar’s wife falsely accused Joseph of attempted rape because he refused her advances. According to Genesis, what did Joseph leave behind in her hands when he fled?",
+      crs_q41: "When Moses fled from Egypt to Midian after killing an Egyptian, he sat down by a well. He ended up defending the daughters of a Midianite priest from aggressive shepherds. Who was this priest?",
+      crs_q42: "God rejected Saul from being king over Israel after his encounter with the Amalekites. What was Saul's primary defense to Samuel for sparing Agag and the best of the livestock?",
+      crs_q43: "After David committed adultery with Bathsheba and orchestrated the death of Uriah the Hittite, God sent the prophet Nathan to confront him using a parable. What did the rich man in Nathan's parable steal from the poor man?",
+      crs_q44: "During the historic spiritual showdown on Mount Carmel, how many prophets of Baal did Elijah confront and ultimately execute at the Brook Kishon?",
+      crs_q45: "The prophet Amos fiercely condemned the wealthy elite of Samaria for their systemic oppression of the poor. He metaphorically addressed the materialistic, wealthy women of Samaria as:",
+      crs_q46: "When Satan tempted Jesus in the wilderness to throw Himself down from the pinnacle of the temple, which Old Testament book did Satan quote from to validate his temptation?",
+      crs_q47: "According to the Synoptic accounts, as Jesus hung on the cross, darkness covered the entire land from the:",
+      crs_q48: "On the day of Pentecost, when the mockers accused the disciples of being completely drunk on new wine, Peter stood up to defend them by stating that it was only the:",
+      crs_q49: "During the intense deliberations at the Jerusalem Council regarding whether Gentile converts must be circumcised, who gave the final, decisive judgment that settled the doctrinal crisis?",
+      crs_q50: "In his Epistle to the Romans, Paul strongly argues that justification is purely by faith apart from the works of the Law. Which Old Testament patriarch does he use as his primary historical proof?"
+    };
+    const crsAnswers = {
+      crs_q40: 'C', crs_q41: 'B', crs_q42: 'C', crs_q43: 'C', crs_q44: 'B', crs_q45: 'A', crs_q46: 'C', crs_q47: 'B', crs_q48: 'A', crs_q49: 'C', crs_q50: 'B'
+    };
+    const crsExplanations = {
+      crs_q40: 'According to Genesis 39:12, Joseph left his garment in Potiphar’s wife’s hand and fled.',
+      crs_q41: 'Exodus 2:16-18 identifies the priest as Reuel, also called Jethro.',
+      crs_q42: 'Saul said the people kept the best animals to sacrifice to the Lord at Gilgal.',
+      crs_q43: 'Nathan’s parable tells of a rich man taking a poor man’s only little ewe lamb.',
+      crs_q44: 'Elijah confronted 450 prophets of Baal, and they were executed at the Brook Kishon.',
+      crs_q45: 'Amos called the wealthy women of Samaria “cows of Bashan” as a symbol of their oppression and luxury.',
+      crs_q46: 'Satan quoted Psalm 91:11-12 when tempting Jesus to throw Himself down from the temple.',
+      crs_q47: 'The Synoptic Gospels say darkness covered the land from the sixth hour to the ninth hour.',
+      crs_q48: 'Peter said it was only the third hour of the day, meaning 9 a.m., not a drunken state.',
+      crs_q49: 'James gave the final decisive judgment at the Jerusalem Council on the Gentile issue.',
+      crs_q50: 'Paul uses Abraham as the main example that a person is justified by faith, not by works of the Law.'
+    };
+    %>
+    <section>
+      <h3>Submitted Answers</h3>
+      <% for (const subject of Object.keys(logged)) { %>
+        <div class="history-section" data-subject="<%= subject %>">
+          <h4><%= subject.charAt(0).toUpperCase() + subject.slice(1) %></h4>
+          <% if (subject === 'english') { %>
+            <div class="review-container">
+              <% const answers = logged[subject] || {}; %>
+              <% Object.keys(englishQuestions).forEach((key, idx) => { %>
+                <% const answer = answers[key] || 'No answer'; %>
+                <article class="review-item" data-index="<%= idx %>">
+                  <div><strong>Question <%= idx + 1 %>:</strong> <%= englishQuestions[key] %></div>
+                  <div><strong>Your answer:</strong> <%= answer %></div>
+                  <div class="correctness <%= answer === correctAnswers[key] ? 'correct' : 'incorrect' %>">
+                    <%= answer === correctAnswers[key] ? 'Correct' : 'Incorrect' %>
+                  </div>
+                  <div class="correct-answer">Correct answer: <%= correctAnswers[key] %></div>
+                  <div class="explanation">Explanation: <%= explanations[key] %></div>
+                </article>
+              <% }); %>
+              <div class="review-navigation">
+                <button type="button" class="prev-review" disabled>Previous</button>
+                <span class="review-counter"></span>
+                <button type="button" class="next-review">Next</button>
+              </div>
+            </div>
+          <% } else if (subject === 'literature') { %>
+            <div class="review-container">
+              <% const answers = logged[subject] || {}; %>
+              <% Object.keys(literatureQuestions).forEach((key, idx) => { %>
+                <% const answer = answers[key] || 'No answer'; %>
+                <article class="review-item" data-index="<%= idx %>">
+                  <div><strong>Question <%= idx + 1 %>:</strong> <%= literatureQuestions[key] %></div>
+                  <div><strong>Your answer:</strong> <%= answer %></div>
+                  <div class="correctness <%= answer === literatureAnswers[key] ? 'correct' : 'incorrect' %>">
+                    <%= answer === literatureAnswers[key] ? 'Correct' : 'Incorrect' %>
+                  </div>
+                  <div class="correct-answer">Correct answer: <%= literatureAnswers[key] %></div>
+                  <div class="explanation">Explanation: <%= literatureExplanations[key] %></div>
+                </article>
+              <% }); %>
+              <div class="review-navigation">
+                <button type="button" class="prev-review" disabled>Previous</button>
+                <span class="review-counter"></span>
+                <button type="button" class="next-review">Next</button>
+              </div>
+            </div>
+          <% } else if (subject === 'government') { %>
+            <div class="review-container">
+              <% const answers = logged[subject] || {}; %>
+              <% Object.keys(governmentQuestions).forEach((key, idx) => { %>
+                <% const answer = answers[key] || 'No answer'; %>
+                <article class="review-item" data-index="<%= idx %>">
+                  <div><strong>Question <%= idx + 1 %>:</strong> <%= governmentQuestions[key] %></div>
+                  <div><strong>Your answer:</strong> <%= answer %></div>
+                  <div class="correctness <%= answer === governmentAnswers[key] ? 'correct' : 'incorrect' %>">
+                    <%= answer === governmentAnswers[key] ? 'Correct' : 'Incorrect' %>
+                  </div>
+                  <div class="correct-answer">Correct answer: <%= governmentAnswers[key] %></div>
+                  <div class="explanation">Explanation: <%= governmentExplanations[key] %></div>
+                </article>
+              <% }); %>
+              <div class="review-navigation">
+                <button type="button" class="prev-review" disabled>Previous</button>
+                <span class="review-counter"></span>
+                <button type="button" class="next-review">Next</button>
+              </div>
+            </div>
+          <% } else if (subject === 'crs') { %>
+            <div class="review-container">
+              <% const answers = logged[subject] || {}; %>
+              <% Object.keys(crsQuestions).forEach((key, idx) => { %>
+                <% const answer = answers[key] || 'No answer'; %>
+                <article class="review-item" data-index="<%= idx %>">
+                  <div><strong>Question <%= idx + 1 %>:</strong> <%= crsQuestions[key] %></div>
+                  <div><strong>Your answer:</strong> <%= answer %></div>
+                  <div class="correctness <%= answer === crsAnswers[key] ? 'correct' : 'incorrect' %>">
+                    <%= answer === crsAnswers[key] ? 'Correct' : 'Incorrect' %>
+                  </div>
+                  <div class="correct-answer">Correct answer: <%= crsAnswers[key] %></div>
+                  <div class="explanation">Explanation: <%= crsExplanations[key] %></div>
+                </article>
+              <% }); %>
+              <div class="review-navigation">
+                <button type="button" class="prev-review" disabled>Previous</button>
+                <span class="review-counter"></span>
+                <button type="button" class="next-review">Next</button>
+              </div>
+            </div>
+          <% } else { %>
+            <pre><%= JSON.stringify(logged[subject], null, 2) %></pre>
+          <% } %>
+        </div>
+      <% } %>
+    </section>
+
+    <div class="history-action">
+      <a href="/" class="button">Back to Login</a>
+    </div>
+  </main>
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      document.querySelectorAll('.history-section').forEach(function(section) {
+        const items = section.querySelectorAll('.review-item');
+        if (!items.length) return;
+        let currentIndex = 0;
+        const prevBtn = section.querySelector('.prev-review');
+        const nextBtn = section.querySelector('.next-review');
+        const counter = section.querySelector('.review-counter');
+
+        function updateView() {
+          items.forEach(function(item, index) {
+            item.classList.toggle('active', index === currentIndex);
+          });
+          if (counter) {
+            counter.textContent = 'Correction ' + (currentIndex + 1) + ' of ' + items.length;
+          }
+          if (prevBtn) prevBtn.disabled = currentIndex === 0;
+          if (nextBtn) nextBtn.disabled = currentIndex === items.length - 1;
+        }
+
+        if (prevBtn) {
+          prevBtn.addEventListener('click', function () {
+            if (currentIndex > 0) {
+              currentIndex -= 1;
+              updateView();
+            }
+          });
+        }
+        if (nextBtn) {
+          nextBtn.addEventListener('click', function () {
+            if (currentIndex < items.length - 1) {
+              currentIndex += 1;
+              updateView();
+            }
+          });
+        }
+        updateView();
+      });
+    });
+  </script>
+</body>
+</html>
